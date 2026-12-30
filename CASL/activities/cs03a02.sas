@@ -6,6 +6,8 @@
 
 proc cas;
     table.caslibInfo;
+	table.fileinfo / caslib="cs";
+	table.tableinfo / caslib="cs";
 quit;
 
 
@@ -25,10 +27,9 @@ quit;
 *****************************;
 * SOLUTION                  *;
 *****************************;
-/*
-proc cas;
-    table.caslibInfo;
-    table.fileInfo / caslib="cs";
-    table.tableInfo / caslib="cs";
-quit;
-*/
+
+/* proc cas; */
+/*     table.caslibInfo; */
+/*     table.fileInfo / caslib="cs"; */
+/*     table.tableInfo / caslib="cs"; */
+/* quit; */

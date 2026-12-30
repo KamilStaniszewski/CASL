@@ -8,12 +8,15 @@ proc casutil;
     load data=sashelp.baseball
          casout="baseball"
          outcaslib="casuser"
-         replace;
+         
+		promote;
 quit;
 
 
 proc cas;
     table.tableInfo / caslib="casuser";
+	 table.fileInfo / caslib="casuser";
+
 quit;
 
 

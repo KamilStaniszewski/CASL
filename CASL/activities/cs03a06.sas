@@ -22,7 +22,7 @@ quit;
 proc cas;
     table.save /
         table={name="baseball", caslib="casuser"},
-        caslib="", name="", replace=TRUE;
+        caslib="cs", name="baseball.sashdat", replace=TRUE;
 
     table.fileInfo / caslib="cs";
 quit;

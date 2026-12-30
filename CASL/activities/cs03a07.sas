@@ -21,7 +21,7 @@ quit;
 
 proc cas;
     table.dropTable /
-          caslib="", name="";
+          caslib="casuser", name="BASEBALL";
 
     table.tableInfo / caslib="casuser";
 quit;

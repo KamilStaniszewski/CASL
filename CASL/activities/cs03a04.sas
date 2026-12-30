@@ -5,7 +5,10 @@
 *********************************************************;
 
 proc casutil;
-    load data=
+    load data=sashelp.class 
+	casout="sashelp_class"
+	outcaslib="casuser"
+	replace
 ;
 quit;
 

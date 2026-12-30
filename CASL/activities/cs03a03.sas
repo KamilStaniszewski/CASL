@@ -14,7 +14,7 @@ proc cas;
 
 * Load a SASHDAT file *;
     table.loadTable /
-         path=/*file-name*/, caslib=/*caslib-name*/,
+         path="orders_clean.sashdat", caslib=lib,
          casout={caslib=lib,
                  replace=TRUE};
 

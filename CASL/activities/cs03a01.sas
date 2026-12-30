@@ -5,7 +5,7 @@
 *********************************************************;
 
 proc cas;
-
+	sessionProp.getSessOpt /name="caslib";
 quit;
 
 
