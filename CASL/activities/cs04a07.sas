@@ -9,8 +9,8 @@ proc cas;
     simple.distinct result=rd / 
        table=heartTbl;
 
-    print rd.Distinct.where(!(Column like '%_Status') )
-                      [,{"Column","NDistinct","NMiss"}];
+    print rd.Distinct.where((Column like '%_Status') )
+                      [,{"Column","NDistinct"}];
 quit;
 
 

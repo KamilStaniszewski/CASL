@@ -28,5 +28,6 @@ proc cas;
     delete dups.replace;
     table.fetch /
        table=dups,
-       fetchVars=id;
+       fetchVars=id
+    ;
 quit;

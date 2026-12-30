@@ -7,7 +7,7 @@
 %include "&path/data/load_heart_raw.sas";
 
 proc cas;
-    sourceTbl={};
+    sourceTbl={caslib="cs",name="heart_raw", groupby="ID"};
     clean={caslib="cs",name="heart_single", replace=TRUE};
     dups={caslib="cs",name="heart_dups"};
 

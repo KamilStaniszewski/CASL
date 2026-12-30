@@ -20,16 +20,19 @@ proc cas;
     outTbl={name="heart_badFlags", caslib="casuser"};
     
     source flagCode;
-    
+       if 20 <= Diastolic <= 200  then badDBP=0;
+    else badDBP=1;
     
     endsource;
     
     table.copyTable /
-        table=inTbl
-    
-       ,casout=outTbl||{replace=TRUE}
-    ;
-    simple.freq /
-        table=outTbl,
+            table=inTbl||{vars={"AgeAtDeath", "Smoking_Status",
+                        "Diastolic", "badDBP"},
+          computedVarsProgram=flagCode}
+   ,casout=outTbl||{replace=TRUE};
+  simple.freq /
+    table=outTbl||{where='badDBP=1 and ageAtDeath is not missing'},
+    inputs={"Diastolic"}
+
 ;
 quit;

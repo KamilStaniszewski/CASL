@@ -11,6 +11,7 @@ proc cas;
    table.columnInfo result=ri/
       table=ordersTbl;
 
+
 /*    describe ri; */
 
 /* c. Add a selection operator to store Column values as an array in varList*/

@@ -8,6 +8,7 @@
 
 proc cas;
     source myCode;
+		length cohort varchar(9);
        if ageAtStart <= 35 then cohort="Younger";
          else if ageAtStart <= 55 then cohort="Mid Range";
          else cohort="Senior";
