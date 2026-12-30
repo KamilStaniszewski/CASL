@@ -9,6 +9,7 @@ proc cas;
 	   table={caslib="casuser", name="cars"},
 	   input={"MSRP"},
 	   subSet={"MAX", "MEAN", "MIN", "N", "NMISS", "VAR"};
+describe rs;
 quit;
 
 

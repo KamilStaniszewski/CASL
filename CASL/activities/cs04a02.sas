@@ -5,7 +5,10 @@
 *********************************************************;
 
 proc cas;
-
+	table.fetch / table={name="heart", caslib="casuser"
+		where="status='Alive'"}
+	to=5
+;
 run;
 
 

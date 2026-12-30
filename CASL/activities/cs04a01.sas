@@ -5,7 +5,7 @@
 *********************************************************;
 
 proc cas;
-
+	table.columnInfo /table={name="heart" ,caslib="casuser"};
 run;
 
 

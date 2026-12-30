@@ -473,3 +473,104 @@ NOTE: PROCEDURE DATASETS used (Total process time):
       
 
 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Active Session now CONN.
+NOTE: The data set work.sessions has 3 observations and 5 variables.
+NOTE: PROCEDURE CAS used (Total process time):
+      real time           4.73 seconds
+      cpu time            0.07 seconds
+      
+
+NOTE: Table WORK.ACTIVE created, with 1 rows and 5 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.33 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.SESSIONS.
+NOTE: DATA statement used (Total process time):
+      real time           0.35 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: CALL EXECUTE generated line.
+1   + cas CONN uuid= "4060c7a5-068a-c046-8e33-9b6df142fd17" ;
+NOTE: Request to CONNECT is ignored. The session CONN is already connected using UUID 96538e99-aa35-394d-9f0c-bdb92700af72.
+1   +                                                        cas CONN terminate;
+NOTE: Libref CASUSER has been deassigned.
+NOTE: Libref CS has been deassigned.
+NOTE: Deletion of the session CONN was successful.
+NOTE: The default CAS session CONN identified by SAS option SESSREF= was terminated. Use the OPTIONS statement to set the SESSREF= 
+      option to an active session.
+NOTE: Request to TERMINATE completed for session CONN.
+2   + cas CONN uuid= "845c03e0-9d28-7748-a325-de740206e40f" ;
+NOTE: The session CONN connected successfully to Cloud Analytic Services sas-cas-server-default-client using port 5570. The UUID is 
+      845c03e0-9d28-7748-a325-de740206e40f. The user is student and the active caslib is CASUSER(student).
+NOTE: The SAS option SESSREF was updated with the value CONN.
+NOTE: The SAS macro _SESSREF_ was updated with the value CONN.
+NOTE: The session is using 0 workers.
+2   +                                                        cas CONN terminate;
+NOTE: Deletion of the session CONN was successful.
+NOTE: The default CAS session CONN identified by SAS option SESSREF= was terminated. Use the OPTIONS statement to set the SESSREF= 
+      option to an active session.
+NOTE: Request to TERMINATE completed for session CONN.
+3   + cas CONN uuid= "96538e99-aa35-394d-9f0c-bdb92700af72" ;
+ERROR: Connection failed. Server returned: Session reconnect failed: Could not find the specified session.
+ERROR: Request to CONNECT failed for UUID 96538e99-aa35-394d-9f0c-bdb92700af72. Failure occurs when a disconnected CAS session 
+       exceeds the timeout value and terminates, when the specified UUID is not correct or designates a session that is already 
+       connected, or when authentication fails.
+3   +                                                        cas CONN terminate;
+ERROR: Request failed. Session CONN not recognized.
+4                                                          The SAS System                   Wednesday, December 30, 2026 11:29:52 AM
+
+NOTE: The session CONN connected successfully to Cloud Analytic Services sas-cas-server-default-client using port 5570. The UUID is 
+      f62d302a-a3d3-7a43-88ba-38687afe4c3c. The user is student and the active caslib is CASUSER(student).
+NOTE: The SAS option SESSREF was updated with the value CONN.
+NOTE: The SAS macro _SESSREF_ was updated with the value CONN.
+NOTE: The session is using 0 workers.
+
+NOTE: Active Session now CONN.
+NOTE: 'cs' is now the active caslib.
+NOTE: Cloud Analytic Services added the caslib 'cs'.
+file:sales.csv exists in casuser
+file:sales.sas7bdat exists in casuser
+file:heart_raw.sashdat exists in casuser
+file:products.xlsx exists in casuser
+file:orders_hd.sashdat exists in casuser
+NOTE: 'CASUSER(student)' is now the active caslib.
+NOTE: The PROCEDURE CAS printed page 1.
+NOTE: PROCEDURE CAS used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: Deletion of the session CONN was successful.
+NOTE: The default CAS session CONN identified by SAS option SESSREF= was terminated. Use the OPTIONS statement to set the SESSREF= 
+      option to an active session.
+NOTE: Request to TERMINATE completed for session CONN.
+NOTE: Deleting WORK.ACTIVE (memtype=DATA).
+NOTE: Deleting WORK.PROFILE (memtype=CATALOG).
+NOTE: File WORK.PROFILE (memtype=CATALOG) cannot be deleted because it is in use.
+NOTE: Deleting WORK.REGSTRY (memtype=ITEMSTOR).
+NOTE: File WORK.REGSTRY (memtype=ITEMSTOR) cannot be deleted because it is in use.
+NOTE: Deleting WORK.SASGOPT (memtype=CATALOG).
+NOTE: File WORK.SASGOPT (memtype=CATALOG) cannot be deleted because it is in use.
+NOTE: Deleting WORK.SASMAC3 (memtype=CATALOG).
+NOTE: Deleting WORK.SASMACR (memtype=CATALOG).
+NOTE: File WORK.SASMACR (memtype=CATALOG) cannot be deleted because it is in use.
+NOTE: Deleting WORK.SESSIONS (memtype=DATA).
+
+
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
