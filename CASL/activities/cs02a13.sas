@@ -7,8 +7,8 @@
 proc cas;
     phones={Apple="iPhone", Google="Pixel", Samsung="Galaxy"};
    *Complete do over statement *;
-
-      print "Company:" || /*key*/ || " - " || "Phone Name:" || /*value*/;
+	do c, v over phones;
+      print "Company:" || c || " - " || "Phone Name:" || v;
       print "----------------------------";
     end;
 quit;

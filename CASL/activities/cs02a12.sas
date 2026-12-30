@@ -8,6 +8,8 @@ proc cas;
     builtins.serverStatus result=r;
     describe r;
     print "-------------------";
+tbl=r.server;
+describe tbl;
 quit;
 
 
