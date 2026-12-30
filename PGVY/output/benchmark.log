@@ -1,0 +1,140 @@
+1    %let _timer_start = %sysfunc(datetime());
+2    %let homedir=%sysget(HOME);
+3    %let path=&homedir/Courses/PGVY;
+4    title 'Compute Server PROCS';
+5    libname pvbase '/home/student/Courses/PGVY/data';
+NOTE: Libref PVBASE was successfully assigned as follows: 
+      Engine:        V9 
+      Physical Name: /home/student/Courses/PGVY/data
+6    proc contents data=pvbase.bigorders;
+7    run;
+
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           2.22 seconds
+      cpu time            0.06 seconds
+      
+NOTE: The PROCEDURE CONTENTS printed pages 1-2.
+
+8    title;
+9    proc freq data=pvbase.bigorders;
+10   tables Country OrderType;
+11   run;
+
+NOTE: There were 4758345 observations read from the data set PVBASE.BIGORDERS.
+NOTE: The PROCEDURE FREQ printed pages 3-4.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           6:09.19
+      cpu time            7.13 seconds
+      
+
+12   proc means data=pvbase.bigorders;
+2                                                          The SAS System                     Tuesday, December 29, 2026 11:36:00 AM
+
+13   var RetailPrice;
+14   output out=bigorders_sum;
+15   run;
+
+NOTE: There were 4758345 observations read from the data set PVBASE.BIGORDERS.
+NOTE: The data set WORK.BIGORDERS_SUM has 5 observations and 4 variables.
+NOTE: The PROCEDURE MEANS printed page 5.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           7.46 seconds
+      cpu time            5.48 seconds
+      
+
+16   data _null_;
+17   dur = datetime() - &_timer_start;
+18   put 30*'-' / ' TOTAL DURATION:' dur time13.2 / 30*'-';
+19   run;
+
+------------------------------
+ TOTAL DURATION:   0:06:19.37
+------------------------------
+NOTE: DATA statement used (Total process time):
+      real time           0.18 seconds
+      cpu time            0.00 seconds
+      
+
+20   %let _timer_start = %sysfunc(datetime());
+21   %let homedir=%sysget(HOME);
+22   %let path=&homedir/Courses/PGVY;
+23   cas mySession sessopts=(caslib=casuser timeout=1800);
+NOTE: The session MYSESSION connected successfully to Cloud Analytic Services sas-cas-server-default-client using port 5570. The 
+      UUID is 6837691a-499d-d84f-ac52-3e9ab42db6e3. The user is student and the active caslib is CASUSER(student).
+NOTE: The SAS option SESSREF was updated with the value MYSESSION.
+NOTE: The SAS macro _SESSREF_ was updated with the value MYSESSION.
+NOTE: The session is using 0 workers.
+NOTE: 'CASUSER(student)' is now the active caslib.
+NOTE: The CAS statement request to update one or more session options for session MYSESSION completed.
+24   libname casuser cas caslib = 'casuser';
+NOTE: Libref CASUSER was successfully assigned as follows: 
+      Engine:        CAS 
+      Physical Name: 6837691a-499d-d84f-ac52-3e9ab42db6e3
+25   title 'CAS-Enabled PROCS';
+26   caslib pvcas path='/home/student/Courses/PGVY/data' libref=pvcas;
+NOTE: 'PVCAS' is now the active caslib.
+NOTE: Cloud Analytic Services added the caslib 'PVCAS'.
+NOTE: CASLIB PVCAS for session MYSESSION will be mapped to SAS Library PVCAS.
+NOTE: Action to ADD caslib PVCAS completed for session MYSESSION.
+27   proc casutil;
+NOTE: The UUID '6837691a-499d-d84f-ac52-3e9ab42db6e3' is connected using session MYSESSION.
+28   load casdata='bigOrders.sashdat' incaslib='pvcas'
+29   outcaslib='pvcas' casout='bigOrders' replace;
+NOTE: Cloud Analytic Services made the file bigOrders.sashdat available as table BIGORDERS in caslib pvcas.
+NOTE: The Cloud Analytic Services server processed the request in 182.88757 seconds.
+30   contents casdata='bigOrders' incaslib='pvcas';
+NOTE: Cloud Analytic Services processed the combined requests in 0.002272 seconds.
+31   quit;
+
+NOTE: The PROCEDURE CASUTIL printed pages 6-7.
+NOTE: PROCEDURE CASUTIL used (Total process time):
+3                                                          The SAS System                     Tuesday, December 29, 2026 11:36:00 AM
+
+      real time           3:03.31
+      cpu time            0.14 seconds
+      
+
+32   title;
+33   proc freqtab data=pvcas.bigOrders;
+34   table Country OrderType;
+35   run;
+
+NOTE: The Cloud Analytic Services server processed the request in 81.671527 seconds.
+NOTE: The PROCEDURE FREQTAB printed pages 8-9.
+NOTE: PROCEDURE FREQTAB used (Total process time):
+      real time           1:22.58
+      cpu time            0.07 seconds
+      
+
+36   proc mdsummary data=pvcas.bigOrders;
+37   var RetailPrice;
+38   output out=pvcas.bigOrders_sum;
+39   run;
+
+NOTE: The Cloud Analytic Services server processed the request in 0.183229 seconds.
+NOTE: The data set PVCAS.BIGORDERS_SUM has 1 observations and 17 variables.
+NOTE: PROCEDURE MDSUMMARY used (Total process time):
+      real time           0.19 seconds
+      cpu time            0.00 seconds
+      
+
+40   data _null_;
+41   dur = datetime() - &_timer_start;
+42   put 30*'-' / ' TOTAL DURATION:' dur time13.2 / 30*'-';
+43   run;
+
+------------------------------
+ TOTAL DURATION:   0:04:27.90
+------------------------------
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44   cas mySession terminate;
+NOTE: Libref PVCAS has been deassigned.
+NOTE: Libref CASUSER has been deassigned.
+NOTE: Deletion of the session MYSESSION was successful.
+NOTE: The default CAS session MYSESSION identified by SAS option SESSREF= was terminated. Use the OPTIONS statement to set the 
+      SESSREF= option to an active session.
+NOTE: Request to TERMINATE completed for session MYSESSION.
