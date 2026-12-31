@@ -28,9 +28,9 @@ proc cas;
     table.copyTable /
         table={name="datatypes", caslib="casuser",
                computedVars={
-                           {name="date_num"}
+                           {name="date_num",format="ddmmyy10."}
                }
-               computedVarsProgram=/*Convert the date_char character column*/
+               computedVarsProgram="date_num=inputn(date_char,'date10.');"
          },
          casOut=outTbl || {replace=TRUE};
 

@@ -9,7 +9,7 @@ proc cas;
          data casuser.car_id;
             set casuser.cars;
             MSRP=MSRP * .90;
-            First_Letter=first(Make);
+            First_Letter=substr(Make,1,1);
             keep First_Letter Make Model MSRP;
          run;
     endsource;

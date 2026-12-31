@@ -6,7 +6,7 @@
 
 proc cas;
     lib="casuser";
-    upload path=""
+    upload path="&path/data/my_data/cars_raw.sas7bdat"
            casout={name="cars_raw", 
                    caslib=lib, 
                    replace=TRUE

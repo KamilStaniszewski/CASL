@@ -22,7 +22,8 @@ proc cas;
         table={name="cars_raw",
                caslib="casuser",
                computedVars={
-                           {name="InvoiceEuro", label="Invoice (Euro)"}
+                           {name="InvoiceEuro", label="Invoice (Euro)"
+							,format="eurox14.2"}
                },
                computedVarsProgram="InvoiceEuro=Invoice*.82;",
                vars={"Make", "Model", "Invoice", "InvoiceEuro"}

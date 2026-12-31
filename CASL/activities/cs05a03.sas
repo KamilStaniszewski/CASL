@@ -42,7 +42,7 @@ proc cas;
     table.update /
         table=heart_raw,
         set={
-             {var=, value=} 
+             {var="DeathCause", value="'Unknown Cause'"} 
         };
 
 * Preview the table for all rows where DeathCause is Unknown Cause *;

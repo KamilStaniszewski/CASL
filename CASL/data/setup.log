@@ -717,3 +717,83 @@ NOTE: PROCEDURE DATASETS used (Total process time):
       
 
 
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.00 seconds
+      
+
+
+ERROR: There is no server connection to execute the action 'session.listSessions'.
+ERROR: Execution halted
+NOTE: PROCEDURE CAS used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.01 seconds
+      
+
+ERROR: File WORK.SESSIONS.DATA does not exist.
+NOTE: PROC SQL set option NOEXEC and will continue to check the syntax of statements.
+NOTE: The SAS System stopped processing this step because of errors.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.88 seconds
+      cpu time            0.00 seconds
+      
+NOTE: The session CONN connected successfully to Cloud Analytic Services sas-cas-server-default-client using port 5570. The UUID is 
+      a6d659e2-f1a4-8f40-a3ec-07a6658c2283. The user is student and the active caslib is CASUSER(student).
+NOTE: The SAS option SESSREF was updated with the value CONN.
+NOTE: The SAS macro _SESSREF_ was updated with the value CONN.
+NOTE: The session is using 0 workers.
+
+
+
+NOTE: Active Session now CONN.
+NOTE: 'cs' is now the active caslib.
+NOTE: Cloud Analytic Services added the caslib 'cs'.
+file:sales.csv exists in casuser
+file:sales.sas7bdat exists in casuser
+file:heart_raw.sashdat exists in casuser
+file:products.xlsx exists in casuser
+file:orders_hd.sashdat exists in casuser
+NOTE: 'CASUSER(student)' is now the active caslib.
+NOTE: The PROCEDURE CAS printed page 1.
+NOTE: PROCEDURE CAS used (Total process time):
+      real time           0.21 seconds
+      cpu time            0.04 seconds
+      
+
+NOTE: The UUID 'a6d659e2-f1a4-8f40-a3ec-07a6658c2283' is connected using session CONN.
+NOTE: SASHELP.CARS was successfully added to the "CASUSER(student)" caslib as "CARS".
+
+
+NOTE: PROCEDURE CASUTIL used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.00 seconds
+      
+13                                                         The SAS System                    Thursday, December 31, 2026 07:40:00 AM
+
+
+NOTE: The UUID 'a6d659e2-f1a4-8f40-a3ec-07a6658c2283' is connected using session CONN.
+NOTE: SASHELP.HEART was successfully added to the "CASUSER(student)" caslib as "HEART".
+
+WARNING: You cannot disconnect or terminate session CONN until the procedure completes. Place the statement with the disconnect or 
+         terminate option after the QUIT statement.
+ERROR: Request for TERMINATE failed for session CONN.
+
+NOTE: PROCEDURE CASUTIL used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Deleting WORK.PROFILE (memtype=CATALOG).
+NOTE: File WORK.PROFILE (memtype=CATALOG) cannot be deleted because it is in use.
+NOTE: Deleting WORK.REGSTRY (memtype=ITEMSTOR).
+NOTE: File WORK.REGSTRY (memtype=ITEMSTOR) cannot be deleted because it is in use.
+NOTE: Deleting WORK.SASMACR (memtype=CATALOG).
+NOTE: File WORK.SASMACR (memtype=CATALOG) cannot be deleted because it is in use.
+
+
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.00 seconds
+      
+
+
